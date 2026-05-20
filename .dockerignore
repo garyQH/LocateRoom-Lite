@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+apps/web/dist
+server/dist
+.git
+.cursor
+memory-bank
+design
+*.md
+!docs/DEPLOY_DOCKER.md
+.env
+.env.*
+!.env.example
+apps/web/.env

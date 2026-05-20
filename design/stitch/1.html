@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>LocateRoom Lite - 房间视图</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#99cbff",
+                    "on-primary": "#003354",
+                    "inverse-primary": "#00629d",
+                    "on-primary-fixed": "#001d33",
+                    "background": "#0f1418",
+                    "tertiary-container": "#db7e00",
+                    "on-surface": "#dee3e8",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb875",
+                    "surface-variant": "#30353a",
+                    "surface-bright": "#353a3e",
+                    "secondary-fixed": "#6bfcb8",
+                    "surface-container-lowest": "#0a0f13",
+                    "on-secondary-container": "#00432a",
+                    "on-tertiary-fixed": "#2d1600",
+                    "inverse-surface": "#dee3e8",
+                    "on-primary-fixed-variant": "#004a78",
+                    "surface-container-highest": "#30353a",
+                    "primary-fixed": "#cfe5ff",
+                    "on-background": "#dee3e8",
+                    "on-surface-variant": "#bfc7d3",
+                    "error-container": "#93000a",
+                    "on-secondary": "#003823",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "secondary-container": "#01ba7c",
+                    "surface-container-low": "#171c20",
+                    "surface-tint": "#99cbff",
+                    "secondary-fixed-dim": "#4adf9d",
+                    "tertiary-fixed-dim": "#ffb875",
+                    "outline": "#89919d",
+                    "outline-variant": "#3f4851",
+                    "on-primary-container": "#003050",
+                    "primary": "#99cbff",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcc0",
+                    "on-tertiary-container": "#472500",
+                    "secondary": "#4adf9d",
+                    "on-error": "#690005",
+                    "on-secondary-fixed": "#002112",
+                    "surface-container-high": "#252b2f",
+                    "surface-dim": "#0f1418",
+                    "inverse-on-surface": "#2c3135",
+                    "primary-container": "#1d9bf0",
+                    "on-secondary-fixed-variant": "#005234",
+                    "surface-container": "#1b2024",
+                    "surface": "#0f1418",
+                    "on-tertiary": "#4b2800"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "element-gap": "12px",
+                    "list-item-padding": "16px 20px",
+                    "container-padding": "16px",
+                    "bottom-sheet-margin": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter", "PingFang SC", "sans-serif"],
+                    "numeric-data": ["Inter", "sans-serif"],
+                    "headline-md-mobile": ["Inter", "PingFang SC", "sans-serif"],
+                    "body-lg": ["Inter", "PingFang SC", "sans-serif"],
+                    "body-sm": ["Inter", "PingFang SC", "sans-serif"],
+                    "headline-md": ["Inter", "PingFang SC", "sans-serif"],
+                    "label-caps": ["Inter", "PingFang SC", "sans-serif"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "numeric-data": ["14px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .map-gradient {
+            background: radial-gradient(circle at center, #1b2024 0%, #0f1418 100%);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .pulse-dot::before {
+            content: '';
+            position: absolute;
+            left: -100%; top: -100%;
+            width: 300%; height: 300%;
+            background-color: #1d9bf0;
+            border-radius: 50%;
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        .bottom-sheet {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+        .safe-pt { padding-top: env(safe-area-inset-top); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg selection:bg-primary/30 overflow-hidden">
+<!-- Interactive Map Canvas -->
+<div class="fixed inset-0 z-0 map-gradient" data-location="Shanghai City Center" style="">
+<img class="w-full h-full object-cover opacity-60" data-alt="A dark-themed, high-contrast digital map of a modern metropolitan city at night. The streets are rendered in deep blacks and cool grays, with glowing neon blue and emerald green data lines representing traffic flow or connectivity. The aesthetic is clean and futuristic, similar to a high-end tech interface or a sleek car navigation system, with a minimalist, high-tech vibe and subtle grid overlays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMseZQgOX2SkE9Gxqt-vyOLQa57SRbGSvVq-P70JqTMVOMVPmLcTqZYwqi5qGi5zY9GSe_8VCu6dJpOoMtlK-D9VDr9Tfvg6lx5TgbRyhfb-lEeCZciPxE96eJsgS07WY-lx-t8JOqNcmEOPHrSPg1wOpqSbR-juCnJuBdxa9CWpw_VXbqSoUzhkfRA212X97vUju55X8fkCyHTTiNXNCgYOYEZJHde-KmyoJnOyIVEgvZewVe0JRlpBHMZyL7bRb3Rv0pyCpiHpc"/>
+<!-- User Markers -->
+<!-- Me -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative w-4 h-4 bg-primary-container rounded-full border-2 border-white pulse-dot"></div>
+<div class="absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-surface-container-high px-2 py-0.5 rounded-full border border-outline-variant">
+<span class="font-body-sm text-body-sm text-white">我</span>
+</div>
+</div>
+<!-- Zhang San -->
+<div class="absolute left-[35%] top-[40%]">
+<div class="w-10 h-10 rounded-full border-2 border-secondary overflow-hidden bg-surface-variant">
+<img alt="Zhang" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvLJm8EstNRNYO-noHW6iYACJJEjcqh84yajxKgsJfz5IkmnzXe9ouDhPwr9WoVBS4oXlbGU9N2UWQWkXnLe3VKFCOFx5JN9ezPmxqLrjyMWwf9N06w-UHZNFyLynHNqMmLjg8VESyrDND7gEwIHsensQyWWQb_hTOR1vaRK3w4XDH2Le0FARWu-uk5Stmg6-8bIAAQf1qIQCowm0mErIvKQ7_zvfAiNJmXRiq_5-6xmtJyMDnNfP3bd3C4FzwhH8MJruSSjvZh4s"/>
+</div>
+<div class="absolute top-11 left-1/2 -translate-x-1/2 whitespace-nowrap bg-surface-container-high px-2 py-0.5 rounded-full border border-outline-variant">
+<span class="font-body-sm text-body-sm text-white">张三</span>
+</div>
+</div>
+<!-- Wang Wu -->
+<div class="absolute left-[60%] top-[35%]">
+<div class="w-10 h-10 rounded-full border-2 border-tertiary overflow-hidden bg-surface-variant">
+<img alt="Wang" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu-U9rOeWMo1ju72vuJCPXQeoFsatygDR_1RW0L6r_l9WkVkSBbERiqZlfKIDYQh4WG4CMSdIOfbm-EXMq6REGl51JdocN2PLtX50mpSwO_BV7ziJm96soUWFKFqQR5YQTr6GYUQTRqFptSOzSjrkJ3qT41pvfxzZO1bc4HwQ_bfUYOFiq8aHqAt7XbTbGSBfisTEGGITG0uD65yPr_OUnX3ByZm7gexLCxw_zFSQHyby0fwFLltq-8cIBAxF4G3Isiq9A6p2E52k"/>
+</div>
+<div class="absolute top-11 left-1/2 -translate-x-1/2 whitespace-nowrap bg-surface-container-high px-2 py-0.5 rounded-full border border-outline-variant">
+<span class="font-body-sm text-body-sm text-white">王五</span>
+</div>
+</div>
+<!-- Li Si (Offline/Historical) -->
+<div class="absolute left-[20%] top-[65%] opacity-50">
+<div class="w-10 h-10 rounded-full border-2 border-outline overflow-hidden bg-surface-variant grayscale">
+<img alt="Li" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFa5kcuV3KpXlOCEoVqJqsB6eVPs2jhCsKfb96kdHz4cHUzPtBeKOKMbrl8-nPpWBCoKUe9k20nb926h3ziPCI2BPFNwXkW8zc3voqFfWHLfVe0LvWVfUZDA7bEgF52AZ9K1RFh5UttBFW95mFrHy8g1AxNCRgIg63IFRxfinSy6BrYgZbQmJBQKj53cadTu5xhCKe0MSiyPSLAK9-E6KkNwyZwAOQ9QyDDFeL3VPX_KEeH7vhjORG3zv7bPR3WS4IR70IM-JpB5M"/>
+</div>
+<div class="absolute top-11 left-1/2 -translate-x-1/2 whitespace-nowrap bg-surface-container-high px-2 py-0.5 rounded-full border border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">李四</span>
+</div>
+</div>
+</div>
+<!-- Floating Top Bar Area -->
+<header class="fixed top-0 left-0 w-full z-40 safe-pt pointer-events-none">
+<div class="px-container-padding pt-4">
+<!-- Room Info Card -->
+<div class="flex items-center justify-between bg-surface-container/80 backdrop-blur-xl border border-outline-variant p-3 rounded-xl pointer-events-auto shadow-2xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="room_service">room_service</span>
+<div>
+<h2 class="font-headline-md-mobile text-headline-md-mobile text-on-background">房间: 888-999</h2>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-secondary">●</span>
+<span class="font-label-caps text-label-caps text-secondary">已连接</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-variant/50 px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-sm" data-icon="group">group</span>
+<span class="font-numeric-data text-numeric-data">4 人在线</span>
+</div>
+</div>
+<!-- Toast Overlay -->
+<div class="mt-4 flex justify-center transition-all duration-500 translate-y-0 opacity-100" id="toast">
+<div class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full flex items-center gap-2 shadow-lg animate-bounce">
+<span class="material-symbols-outlined text-sm" data-icon="person_add">person_add</span>
+<span class="font-label-caps text-label-caps">王五 已加入房间</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Bottom Sheet Member List -->
+<section class="fixed bottom-0 left-0 w-full z-50">
+<div class="bottom-sheet bg-surface-container border-t border-outline-variant rounded-t-[24px] shadow-[0_-8px_30px_rgb(0,0,0,0.4)] safe-pb">
+<!-- Handle -->
+<div class="flex justify-center py-3" onclick="toggleSheet()">
+<div class="w-10 h-1.5 bg-outline-variant rounded-full"></div>
+</div>
+<div class="px-container-padding pb-6 max-h-[618px] overflow-y-auto">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md">成员列表</h3>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">4 Members</span>
+</div>
+<div class="space-y-1 mb-6">
+<!-- Member Row: Me -->
+<div class="flex items-center justify-between p-list-item-padding hover:bg-surface-variant/10 rounded-xl transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">我</div>
+<div>
+<p class="font-body-lg text-body-lg">我 <span class="text-on-surface-variant text-sm">(你)</span></p>
+<p class="text-[12px] text-secondary font-medium">正在共享位置</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary" data-icon="sensors" data-weight="fill">sensors</span>
+</div>
+<!-- Member Row: Zhang San -->
+<div class="flex items-center justify-between p-list-item-padding hover:bg-surface-variant/10 rounded-xl transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface font-bold">张</div>
+<div>
+<p class="font-body-lg text-body-lg">张三</p>
+<p class="text-[12px] text-on-surface-variant">320米外</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="location_on">location_on</span>
+</div>
+<!-- Member Row: Wang Wu -->
+<div class="flex items-center justify-between p-list-item-padding hover:bg-surface-variant/10 rounded-xl transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface font-bold">王</div>
+<div>
+<p class="font-body-lg text-body-lg">王五</p>
+<p class="text-[12px] text-on-surface-variant">刚刚加入</p>
+</div>
+</div>
+<div class="bg-secondary/10 px-2 py-0.5 rounded text-[10px] text-secondary font-bold">LIVE</div>
+</div>
+<!-- Member Row: Li Si (Offline) -->
+<div class="flex items-center justify-between p-list-item-padding hover:bg-surface-variant/10 rounded-xl transition-colors opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant font-bold">李</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface-variant">李四</p>
+<p class="text-[12px] text-on-surface-variant">离线: 2分钟前</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="cloud_off">cloud_off</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-1 gap-3">
+<button class="w-full bg-primary-container text-on-primary-container h-14 rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+                        复制分享链接
+                    </button>
+<button class="w-full bg-error-container/20 text-error h-14 rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform border border-error/20">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                        退出房间
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Shared Components Integration Mockup for Logic -->
+<nav class="fixed bottom-0 left-0 w-full z-[60] flex md:hidden pointer-events-none">
+<!-- We use the BottomNavBar structure from JSON but tailored for the room view focus -->
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-surface-container border-t border-outline-variant pointer-events-auto">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="map" data-weight="fill">map</span>
+<span class="font-label-caps text-label-caps">Map</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-transform duration-150 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-caps text-label-caps">Members</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-transform duration-150 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+<span class="font-label-caps text-label-caps">Invite</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-transform duration-150 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps">Leave</span>
+</button>
+</div>
+</nav>
+<script>
+        // Micro-interactions
+        function toggleSheet() {
+            // Logic for expanding/collapsing sheet if needed
+        }
+
+        // Auto-dismiss toast
+        setTimeout(() => {
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(-20px)';
+            setTimeout(() => toast.remove(), 500);
+        }, 5000);
+
+        // Simulation of location sharing pulse brightness
+        setInterval(() => {
+            const dot = document.querySelector('.pulse-dot');
+            if (dot) {
+                dot.style.filter = `brightness(${1 + Math.random() * 0.2})`;
+            }
+        }, 1000);
+    </script>
+</body></html>

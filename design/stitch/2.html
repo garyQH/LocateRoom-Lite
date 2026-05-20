@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#99cbff",
+                    "on-primary": "#003354",
+                    "inverse-primary": "#00629d",
+                    "on-primary-fixed": "#001d33",
+                    "background": "#0f1418",
+                    "tertiary-container": "#db7e00",
+                    "on-surface": "#dee3e8",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb875",
+                    "surface-variant": "#30353a",
+                    "surface-bright": "#353a3e",
+                    "secondary-fixed": "#6bfcb8",
+                    "surface-container-lowest": "#0a0f13",
+                    "on-secondary-container": "#00432a",
+                    "on-tertiary-fixed": "#2d1600",
+                    "inverse-surface": "#dee3e8",
+                    "on-primary-fixed-variant": "#004a78",
+                    "surface-container-highest": "#30353a",
+                    "primary-fixed": "#cfe5ff",
+                    "on-background": "#dee3e8",
+                    "on-surface-variant": "#bfc7d3",
+                    "error-container": "#93000a",
+                    "on-secondary": "#003823",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "secondary-container": "#01ba7c",
+                    "surface-container-low": "#171c20",
+                    "surface-tint": "#99cbff",
+                    "secondary-fixed-dim": "#4adf9d",
+                    "tertiary-fixed-dim": "#ffb875",
+                    "outline": "#89919d",
+                    "outline-variant": "#3f4851",
+                    "on-primary-container": "#003050",
+                    "primary": "#99cbff",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcc0",
+                    "on-tertiary-container": "#472500",
+                    "secondary": "#4adf9d",
+                    "on-error": "#690005",
+                    "on-secondary-fixed": "#002112",
+                    "surface-container-high": "#252b2f",
+                    "surface-dim": "#0f1418",
+                    "inverse-on-surface": "#2c3135",
+                    "primary-container": "#1d9bf0",
+                    "on-secondary-fixed-variant": "#005234",
+                    "surface-container": "#1b2024",
+                    "surface": "#0f1418",
+                    "on-tertiary": "#4b2800"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "element-gap": "12px",
+                    "list-item-padding": "16px 20px",
+                    "container-padding": "16px",
+                    "bottom-sheet-margin": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter", "PingFang SC", "sans-serif"],
+                    "numeric-data": ["Inter", "sans-serif"],
+                    "headline-md-mobile": ["Inter", "PingFang SC", "sans-serif"],
+                    "body-lg": ["Inter", "PingFang SC", "sans-serif"],
+                    "body-sm": ["Inter", "PingFang SC", "sans-serif"],
+                    "headline-md": ["Inter", "PingFang SC", "sans-serif"],
+                    "label-caps": ["Inter", "PingFang SC", "sans-serif"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "numeric-data": ["14px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    background-color: #0f1418;
+    color: #dee3e8;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.map-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAsc_l7glj_XA00KmXFFfuxmJSlvfg9R8he3CNZ8-UzB34J5_zYQ5wiE7OXPoSeDf2yabwiyx7y-Jko8wsa7Sbf01hF9BDOskFKu7G2d_HFd7x0JiG35ywt-lixhoUD39cSMPuMizNNqE_FBdtGxaCxrwVLFaxjNawTgwDkCrwS6oS2oaQmpd87wOGGmIdzpPGeoKdwp17wpGApS2ydui-_Tj0xKFElSX4cJds1wNPU5Hiq7BYCACAjGaaJCZiJyqTnFBhGMhRqMN0);
+    background-repeat: repeat
+    }
+.glass-effect {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px)
+    }
+.safe-pb {
+    padding-bottom: env(safe-area-inset-bottom)
+    }
+@keyframes pulse-soft {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+        } 50% {
+        opacity: 0.1;
+        transform: scale(1.05);
+        }
+    }
+.pulse-bg {
+    animation: pulse-soft 8s infinite ease-in-out
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col h-screen font-body-lg text-body-lg">
+<!-- Background Layer -->
+<div class="fixed inset-0 z-0">
+<div class="map-pattern"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background"></div>
+<!-- Decorative pulse element -->
+<div class="absolute top-1/4 -left-20 w-80 h-80 bg-primary/10 rounded-full blur-[100px] pulse-bg"></div>
+<div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-secondary/10 rounded-full blur-[100px] pulse-bg" style="animation-delay: -4s;"></div>
+</div>
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-container-padding h-14 z-50 bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant docked full-width top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary" style="font-size: 28px;">room_service</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-bold text-on-background dark:text-on-background">LocateRoom Lite</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/10 p-2 rounded-full transition-colors duration-200">sensors</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex items-center justify-center px-container-padding z-10 relative">
+<div class="w-full max-w-[400px] bg-[#16181c] border border-[#2f3336] rounded-xl p-8 shadow-2xl transition-all duration-300">
+<!-- Hero Icon -->
+<div class="flex justify-center mb-8">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Nickname Section -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant px-1">您的昵称 (可选)</label>
+<div class="relative group">
+<input class="w-full h-12 bg-[#16181c] border border-[#2f3336] rounded-lg px-4 text-on-surface focus:ring-2 focus:ring-primary-container focus:border-transparent outline-none transition-all placeholder:text-outline/50" placeholder="输入显示的名称..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline/30 group-focus-within:text-primary">person</span>
+</div>
+</div>
+<!-- Create Room CTA -->
+<button class="w-full h-12 bg-[#1d9bf0] hover:bg-[#1a8cd8] active:scale-[0.98] text-white font-headline-md-mobile rounded-full shadow-lg shadow-primary-container/20 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+                    创建房间
+                </button>
+<!-- Divider -->
+<div class="flex items-center gap-4 px-2">
+<div class="h-[1px] flex-grow bg-[#2f3336]"></div>
+<span class="text-label-caps text-outline font-medium">或</span>
+<div class="h-[1px] flex-grow bg-[#2f3336]"></div>
+</div>
+<!-- Join Room Section -->
+<div class="space-y-4">
+<div class="relative group">
+<input class="w-full h-12 bg-[#16181c] border border-[#2f3336] rounded-lg px-4 text-on-surface focus:ring-2 focus:ring-primary-container focus:border-transparent outline-none transition-all placeholder:text-outline/50" placeholder="输入房间 ID" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline/30 group-focus-within:text-primary">pin</span>
+</div>
+<button class="w-full h-12 bg-transparent border border-[#2f3336] hover:bg-surface-variant/10 active:scale-[0.98] text-primary font-headline-md-mobile rounded-full transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">login</span>
+                        加入房间
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Map Visual Background Element -->
+<div class="fixed inset-x-0 bottom-0 pointer-events-none opacity-20 h-1/3">
+<div class="w-full h-full" style="background-image: radial-gradient(circle at 50% 100%, rgba(29, 155, 240, 0.15) 0%, transparent 70%);"></div>
+</div>
+<!-- Footer Area -->
+<footer class="z-50 px-6 py-8 flex flex-col items-center gap-3 safe-pb">
+<div class="flex items-center gap-2 bg-surface-container-high/50 border border-outline-variant/30 px-4 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-widest">实时加密，隐私保护</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline/40">© 2024 LocateRoom Lite. 高精度位置网关</p>
+</footer>
+<!-- Micro-interactions Script -->
+<script>
+        // Simple ripple effect for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                let ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                let x = e.clientX - e.target.offsetLeft;
+                let y = e.clientY - e.target.offsetTop;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                setTimeout(() => { ripple.remove(); }, 600);
+            });
+        });
+
+        // Add visual noise for tech aesthetic
+        const noise = () => {
+            const canvas = document.createElement('canvas');
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.opacity = '0.015';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '999';
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            const draw = () => {
+                const w = canvas.width;
+                const h = canvas.height;
+                const idata = ctx.createImageData(w, h);
+                const buffer32 = new Uint32Array(idata.data.buffer);
+                for (let i = 0; i < buffer32.length; i++) {
+                    if (Math.random() < 0.5) buffer32[i] = 0xffffffff;
+                }
+                ctx.putImageData(idata, 0, 0);
+                requestAnimationFrame(draw);
+            };
+            draw();
+        };
+        // noise(); // Uncomment for extra tech grain
+    </script>
+</body></html>

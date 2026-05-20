@@ -1,0 +1,13 @@
+# 仅信令服务（前端由主机 Nginx 托管静态文件时使用）
+# 用法: docker compose -f docker-compose.signal.yml up -d --build
+
+services:
+  signal:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      SIGNAL_PORT: "8787"

@@ -1,0 +1,27 @@
+services:
+  signal:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      SIGNAL_PORT: "8787"
+    networks:
+      - locate-net
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    ports:
+      # 仅本机监听，由阿里云主机上的 Nginx/HTTPS 反代到此端口
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - signal
+    networks:
+      - locate-net
+
+networks:
+  locate-net:
+    driver: bridge

@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #0f1418;
+  --color-surface: #0f1418;
+  --color-surface-container: #1b2024;
+  --color-surface-container-high: #252b2f;
+  --color-surface-container-low: #171c20;
+  --color-surface-variant: #30353a;
+  --color-on-background: #dee3e8;
+  --color-on-surface: #dee3e8;
+  --color-on-surface-variant: #bfc7d3;
+  --color-primary: #99cbff;
+  --color-primary-container: #1d9bf0;
+  --color-on-primary-container: #003050;
+  --color-secondary: #4adf9d;
+  --color-secondary-container: #01ba7c;
+  --color-on-secondary-container: #00432a;
+  --color-tertiary: #ffb875;
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-outline: #89919d;
+  --color-outline-variant: #3f4851;
+
+  --font-display: Inter, 'PingFang SC', system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--font-display);
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+
+  .material-symbols-filled {
+    font-variation-settings:
+      'FILL' 1,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+}
+
+@layer utilities {
+  .safe-pt {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-pb {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .map-gradient {
+    background: radial-gradient(circle at center, #1b2024 0%, #0f1418 100%);
+  }
+  .glass-panel {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .pulse-dot::before {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: -100%;
+    width: 300%;
+    height: 300%;
+    background-color: #1d9bf0;
+    border-radius: 50%;
+    animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.33);
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+  .toast-enter {
+    animation: toast-in 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  }
+  @keyframes toast-in {
+    from {
+      transform: translateY(-12px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Leaflet 头像标记 */
+  .map-marker-icon.leaflet-div-icon {
+    background: transparent;
+    border: none;
+  }
+
+  .map-marker-root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .map-avatar-ring {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #1d9bf0;
+    overflow: hidden;
+    background: var(--color-surface-variant);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
+  }
+
+  .map-avatar-pulse::before {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: -100%;
+    width: 300%;
+    height: 300%;
+    background-color: #1d9bf0;
+    border-radius: 50%;
+    animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+    z-index: 0;
+  }
+
+  .map-avatar-img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .map-avatar-fallback {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--color-on-surface);
+  }
+
+  .map-avatar-label {
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: rgb(37 43 47 / 0.92);
+    border: 1px solid var(--color-outline-variant);
+    color: #fff;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    max-width: 88px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

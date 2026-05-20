@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>LocateRoom Lite - Permissions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#99cbff",
+                    "on-primary": "#003354",
+                    "inverse-primary": "#00629d",
+                    "on-primary-fixed": "#001d33",
+                    "background": "#0f1418",
+                    "tertiary-container": "#db7e00",
+                    "on-surface": "#dee3e8",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb875",
+                    "surface-variant": "#30353a",
+                    "surface-bright": "#353a3e",
+                    "secondary-fixed": "#6bfcb8",
+                    "surface-container-lowest": "#0a0f13",
+                    "on-secondary-container": "#00432a",
+                    "on-tertiary-fixed": "#2d1600",
+                    "inverse-surface": "#dee3e8",
+                    "on-primary-fixed-variant": "#004a78",
+                    "surface-container-highest": "#30353a",
+                    "primary-fixed": "#cfe5ff",
+                    "on-background": "#dee3e8",
+                    "on-surface-variant": "#bfc7d3",
+                    "error-container": "#93000a",
+                    "on-secondary": "#003823",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "secondary-container": "#01ba7c",
+                    "surface-container-low": "#171c20",
+                    "surface-tint": "#99cbff",
+                    "secondary-fixed-dim": "#4adf9d",
+                    "tertiary-fixed-dim": "#ffb875",
+                    "outline": "#89919d",
+                    "outline-variant": "#3f4851",
+                    "on-primary-container": "#003050",
+                    "primary": "#99cbff",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcc0",
+                    "on-tertiary-container": "#472500",
+                    "secondary": "#4adf9d",
+                    "on-error": "#690005",
+                    "on-secondary-fixed": "#002112",
+                    "surface-container-high": "#252b2f",
+                    "surface-dim": "#0f1418",
+                    "inverse-on-surface": "#2c3135",
+                    "primary-container": "#1d9bf0",
+                    "on-secondary-fixed-variant": "#005234",
+                    "surface-container": "#1b2024",
+                    "surface": "#0f1418",
+                    "on-tertiary": "#4b2800"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "element-gap": "12px",
+                    "list-item-padding": "16px 20px",
+                    "container-padding": "16px",
+                    "bottom-sheet-margin": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter", "PingFang SC", "sans-serif"],
+                    "numeric-data": ["Inter", "sans-serif"],
+                    "headline-md-mobile": ["Inter", "PingFang SC", "sans-serif"],
+                    "body-lg": ["Inter", "PingFang SC", "sans-serif"],
+                    "body-sm": ["Inter", "PingFang SC", "sans-serif"],
+                    "headline-md": ["Inter", "PingFang SC", "sans-serif"],
+                    "label-caps": ["Inter", "PingFang SC", "sans-serif"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "numeric-data": ["14px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0f1418;
+            color: #dee3e8;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .blur-backdrop {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .toast-entrance {
+            animation: slideInUp 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+        }
+        @keyframes slideInUp {
+            from { transform: translateY(100%) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .pulse-ring {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(1.5); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="h-screen w-full flex flex-col font-body-lg text-body-lg">
+<!-- Top App Bar (From Shared Components) -->
+<header class="flex justify-between items-center w-full px-container-padding h-14 z-50 bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant fixed top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary">room_service</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-bold text-on-background dark:text-on-background">LocateRoom Lite</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant">sensors</span>
+</div>
+</header>
+<!-- Main Canvas: Blurred Map Background -->
+<main class="relative flex-1 w-full mt-14">
+<!-- Mock Map Background -->
+<div class="absolute inset-0 z-0 brightness-50 grayscale-[0.2] overflow-hidden">
+<img class="w-full h-full object-cover blur-[4px]" data-alt="A high-altitude, cinematic satellite view of a modern urban landscape at night with intricate street patterns glowing in soft neon blue. The scene is characterized by deep blacks and cool grays, reflecting a tech-minimalist aesthetic. Subtle light trails represent traffic flow, while the overall mood is serene, secure, and technologically advanced, echoing a premium geospatial interface." data-location="Shanghai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCZEtSMRlbnIbI1uLmoZhTwKludxGy1zig7rgYmQ2GhWTA6b_GdoZ8eByromqzUdStHtu_MDI37f1JeP0p5JZS3g_MH_6tstwroKqN7xZY8_RnpdwzGeDNWhQvohMK9VcNbr0wVGeRQaZWNc9r1UXqHeCrdpTaowuRnjgAtzpaI0xw7JGYqZ2x_l-pfALMW3Hy2mJDFagOu9aHGwG600X0edRFM8t3BRQwj6GLqFKtehj7n3HvwIESktrS64ZHL1xQdS723FD4ZoM"/>
+<!-- Map Markers (Static) -->
+<div class="absolute top-1/3 left-1/4 flex flex-col items-center">
+<div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center border-2 border-on-primary-container shadow-xl">
+<img class="w-full h-full rounded-full object-cover" data-alt="A professional close-up portrait of a young person in a high-tech studio environment with soft blue ambient lighting. The style is modern and clean, with a focus on friendly, reliable character features. The background is a minimalist dark tech space, consistent with the app's overall premium aesthetic and dark-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2JIvuSFPagq28cBB2GH9L5v-UolMOlddIXJV1SHHvkEycnpFt1hzLh-7yIDMtvVikQAwqS6FVnV-DiYSCb9rKtI9dwbXtOZUnfyVkmmLlDeBIxfEmLYotZR57sxIBB1tboUk99MhYtaWH_p0WlhKzlFVlPw4cIxP7oFfEWQ9wV8g08n21e4N4PUMw6M8OW_0pYOp1GYca69WjYoLmCW1Vn8cxbduwWHo95gCL8vvrGmvy-wjTTFJ9UX0bPwUXOllDneC4qAZz2tY"/>
+</div>
+<div class="mt-1 px-2 py-0.5 bg-surface-container-high rounded-full border border-outline-variant shadow-sm">
+<span class="text-label-caps font-label-caps text-on-surface">张三</span>
+</div>
+</div>
+<div class="absolute bottom-1/2 right-1/3 flex flex-col items-center">
+<div class="w-10 h-10 bg-secondary-container rounded-full flex items-center justify-center border-2 border-on-secondary-container shadow-xl">
+<div class="pulse-ring absolute inset-0 bg-secondary rounded-full"></div>
+<img class="w-full h-full rounded-full object-cover z-10" data-alt="A high-detail, soft-lit avatar photo of a professional-looking individual with warm, friendly lighting. The background features subtle geometric patterns in deep blue and charcoal, matching the dark tech minimalist aesthetic. The lighting creates a sense of proximity and real-time interaction, suitable for a location-sharing social platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB8Mi2ZYPoUWao5sqaTnNlBBscfzMn3BhpvUc8dpUauVbf5YnlTxtJmaRrqESa4begVf2hBFKJ0XHfBStzBzQqKS7-8EOm0Y-02hY23PL6H_uMckBGdC7ILwrca2VdiBsLdZanK90sehn3xg6VTnhfzSZU9IPQJ27kEnLm32YuHdpaOf-fKui6p1BqkBJFMum4U9JVfshrzgi7QwnezR7RPQ30veMOCzWvhSyGI-tjgeAKqC8yGdQOW83cBUo303QbOJMqvjNLr60"/>
+</div>
+<div class="mt-1 px-2 py-0.5 bg-surface-container-high rounded-full border border-outline-variant shadow-sm z-10">
+<span class="text-label-caps font-label-caps text-on-surface">李四 (你)</span>
+</div>
+</div>
+</div>
+<!-- Dimming Overlay -->
+<div class="absolute inset-0 bg-black/40 z-10"></div>
+<!-- Toast Notification Area -->
+<div class="absolute top-4 left-0 w-full z-[60] flex flex-col items-center gap-3 px-4 pointer-events-none">
+<!-- Success Toast -->
+<div class="toast-entrance flex items-center gap-3 bg-secondary-container text-on-secondary-container px-4 py-3 rounded-xl shadow-lg border border-secondary/20 max-w-sm w-fit" id="toast-success">
+<span class="material-symbols-outlined text-[20px]" data-weight="fill">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium">链接已复制到剪贴板</span>
+</div>
+<!-- Info Toast -->
+<div class="toast-entrance flex items-center gap-3 bg-surface-container-high text-on-surface px-4 py-3 rounded-xl shadow-lg border border-outline-variant max-w-sm w-fit" id="toast-info" style="animation-delay: 0.2s;">
+<span class="material-symbols-outlined text-[20px] text-primary">info</span>
+<span class="font-body-sm text-body-sm font-medium">李四 已离开房间</span>
+</div>
+</div>
+</main>
+<!-- Modal Bottom Sheet (Permissions) -->
+<div class="fixed inset-0 z-[70] flex items-end justify-center pointer-events-none">
+<div class="w-full max-w-md bg-surface-container-low rounded-t-[24px] border-t border-outline-variant shadow-2xl pointer-events-auto transform transition-transform duration-300 translate-y-0">
+<!-- Handle -->
+<div class="flex justify-center pt-3 pb-5">
+<div class="w-10 h-1 bg-outline-variant rounded-full"></div>
+</div>
+<!-- Content -->
+<div class="px-container-padding pb-safe mb-bottom-sheet-margin flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-primary-container/10 text-primary rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[32px]">location_on</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-3">需要位置权限</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 px-4">
+                    为了让好友看到您的实时位置，请允许访问定位信息。您的数据将通过 <span class="text-primary font-semibold">P2P 加密</span> 传输。
+                </p>
+<div class="w-full flex flex-col gap-3">
+<button class="w-full h-14 bg-primary-container text-on-primary-container font-headline-md-mobile text-headline-md-mobile rounded-full active:scale-[0.98] transition-transform flex items-center justify-center">
+                        允许并加入
+                    </button>
+<button class="w-full h-14 bg-transparent text-on-surface-variant font-headline-md-mobile text-headline-md-mobile rounded-full active:bg-surface-variant/10 transition-colors flex items-center justify-center">
+                        取消
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar (From Shared Components - Filtered for relevance but kept for shell integrity) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-surface-container dark:bg-surface-container border-t border-outline-variant dark:border-outline-variant shadow-lg rounded-t-xl md:hidden opacity-40 pointer-events-none">
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps">Map</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps">Members</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">content_copy</span>
+<span class="font-label-caps text-label-caps">Invite</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps">Leave</span>
+</div>
+</nav>
+<script>
+        // Simple auto-dismiss logic for toasts
+        document.addEventListener('DOMContentLoaded', () => {
+            const toasts = ['toast-success', 'toast-info'];
+            toasts.forEach((id, index) => {
+                setTimeout(() => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 1, 1)';
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(-20px) scale(0.95)';
+                        setTimeout(() => el.remove(), 400);
+                    }
+                }, 4000 + (index * 1000));
+            });
+        });
+
+        // Toggle Active State for buttons
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.opacity = '0.8';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.opacity = '1';
+            });
+        });
+    </script>
+</body></html>
